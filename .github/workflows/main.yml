@@ -1,0 +1,27 @@
+name: Cache Workflow
+
+on:
+  push:
+
+jobs:
+  cache-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache dependencies
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/demo
+          key: cache-b13a0c0
+
+      - name: prime-cache-b13a0c0
+        run: echo "Cache hit? -> ${{ steps.cache.outputs.cache-hit }}"
+
+      - name: Save something to cache directory
+        run: |
+          mkdir -p ~/.cache/demo
+          echo "Cached at $(date)" > ~/.cache/demo/file.txt
